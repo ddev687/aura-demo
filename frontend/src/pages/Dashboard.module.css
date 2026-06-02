@@ -1,0 +1,177 @@
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 20px;
+}
+
+.header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 30px;
+  padding-bottom: 20px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.header h1 {
+  margin: 0;
+  color: #1f2937;
+}
+
+.walletCard {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  color: white;
+  padding: 30px;
+  border-radius: 8px;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.walletCard h2 {
+  margin: 0 0 15px 0;
+  font-size: 1.2rem;
+}
+
+.balance {
+  font-size: 3rem;
+  font-weight: bold;
+  margin: 20px 0;
+}
+
+.note {
+  font-size: 0.875rem;
+  margin: 10px 0 20px 0;
+  opacity: 0.9;
+}
+
+.tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 30px;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.tabs button {
+  background: none;
+  border: none;
+  padding: 15px 20px;
+  cursor: pointer;
+  font-size: 1rem;
+  color: #6b7280;
+  border-bottom: 3px solid transparent;
+  transition: all 0.2s;
+}
+
+.tabs button:hover {
+  color: #5b21b6;
+}
+
+.activeTab {
+  color: #5b21b6 !important;
+  border-bottom-color: #5b21b6 !important;
+}
+
+.section {
+  background: white;
+  padding: 20px;
+  border-radius: 8px;
+  border: 1px solid #e5e7eb;
+}
+
+.section h2 {
+  margin-top: 0;
+  margin-bottom: 20px;
+  color: #1f2937;
+}
+
+.section h3 {
+  color: #374151;
+  margin-top: 30px;
+  margin-bottom: 15px;
+}
+
+.uploadBox {
+  border: 2px dashed #5b21b6;
+  border-radius: 8px;
+  padding: 40px;
+  text-align: center;
+  margin-bottom: 30px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.uploadBox:hover {
+  background-color: #f3f0ff;
+}
+
+.uploadBox input {
+  display: none;
+}
+
+.uploadLabel {
+  display: block;
+  cursor: pointer;
+  color: #5b21b6;
+  font-weight: 500;
+}
+
+.uploadsList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 15px;
+}
+
+.uploadItem {
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.thumbnail {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+}
+
+.uploadInfo {
+  padding: 15px;
+  flex-grow: 1;
+}
+
+.uploadInfo p {
+  margin: 5px 0;
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.transactionsList table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.transactionsList th {
+  background-color: #f3f4f6;
+  padding: 12px;
+  text-align: left;
+  font-weight: 600;
+  border-bottom: 2px solid #e5e7eb;
+  color: #374151;
+}
+
+.transactionsList td {
+  padding: 12px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.positive {
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.negative {
+  color: #dc2626;
+  font-weight: 600;
+}
