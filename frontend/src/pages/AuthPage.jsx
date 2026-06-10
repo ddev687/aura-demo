@@ -21,18 +21,25 @@ export const AuthPage = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    console.log('📨 AuthPage: Form submitted, isLogin:', isLogin);
     setError('');
     setLoading(true);
 
     try {
       if (isLogin) {
+        console.log('🔐 AuthPage: Calling login function');
         await login(formData.email, formData.password);
       } else {
+        console.log('📝 AuthPage: Calling register function');
         await register(formData.email, formData.password, formData.username);
       }
+      console.log('✅ AuthPage: Auth successful, navigating to dashboard');
       navigate('/dashboard');
     } catch (err) {
-      setError(err.response?.data?.error || 'Failed to authenticate');
+      console.error('❌ AuthPage: Auth error:', err);
+      const errorMsg = err.response?.data?.error || 'Failed to authenticate';
+      console.log('📋 AuthPage: Setting error:', errorMsg);
+      setError(errorMsg);
     } finally {
       setLoading(false);
     }
@@ -41,39 +48,42 @@ export const AuthPage = () => {
   return (
     <div className={styles.container}>
       <div className={styles.card}>
-        <h1>{isLogin ? 'Login' : 'Sign Up'}</h1>
+        <h1>🎬 {isLogin ? 'Welcome Back' : 'Create Account'}</h1>
         <form onSubmit={handleSubmit}>
           <div className={styles.formGroup}>
-            <label>Email</label>
+            <label>📧 Email Address</label>
             <input
               type="email"
               name="email"
               value={formData.email}
               onChange={handleChange}
+              placeholder="you@example.com"
               required
             />
           </div>
 
           {!isLogin && (
             <div className={styles.formGroup}>
-              <label>Username</label>
+              <label>👤 Username</label>
               <input
                 type="text"
                 name="username"
                 value={formData.username}
                 onChange={handleChange}
+                placeholder="Choose a unique username"
                 required
               />
             </div>
           )}
 
           <div className={styles.formGroup}>
-            <label>Password</label>
+            <label>🔐 Password</label>
             <input
               type="password"
               name="password"
               value={formData.password}
               onChange={handleChange}
+              placeholder="••••••••"
               required
             />
           </div>
@@ -81,7 +91,7 @@ export const AuthPage = () => {
           {error && <div className="error">{error}</div>}
 
           <button type="submit" className="btn-primary" disabled={loading}>
-            {loading ? 'Loading...' : isLogin ? 'Login' : 'Sign Up'}
+            {loading ? '⏳ Loading...' : (isLogin ? '✨ Login' : '✨ Sign Up')}
           </button>
         </form>
 
@@ -89,7 +99,10 @@ export const AuthPage = () => {
           {isLogin ? "Don't have an account? " : 'Already have an account? '}
           <button
             type="button"
-            onClick={() => setIsLogin(!isLogin)}
+            onClick={() => {
+              setIsLogin(!isLogin);
+              setError('');
+            }}
             className={styles.toggleBtn}
           >
             {isLogin ? 'Sign Up' : 'Login'}

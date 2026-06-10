@@ -10,6 +10,7 @@ export const AuthProvider = ({ children }) => {
 
   useEffect(() => {
     const token = localStorage.getItem('token');
+    console.log('🔐 AuthContext initialized, token exists:', !!token);
     if (token) {
       fetchProfile();
     } else {
@@ -19,10 +20,13 @@ export const AuthProvider = ({ children }) => {
 
   const fetchProfile = async () => {
     try {
+      console.log('📋 AuthContext: Fetching profile...');
       const response = await authAPI.getProfile();
+      console.log('✅ AuthContext: Profile fetched successfully:', response.data.user);
       setUser(response.data.user);
       setError(null);
     } catch (err) {
+      console.error('❌ AuthContext: Failed to fetch profile:', err.response?.status, err.response?.data);
       localStorage.removeItem('token');
       setUser(null);
       setError(err.response?.data?.error || 'Failed to fetch profile');
@@ -34,12 +38,15 @@ export const AuthProvider = ({ children }) => {
   const register = async (email, password, username) => {
     setLoading(true);
     try {
+      console.log('📝 AuthContext: Registering user:', email);
       const response = await authAPI.register(email, password, username);
+      console.log('✅ AuthContext: Registration successful');
       localStorage.setItem('token', response.data.token);
       setUser(response.data.user);
       setError(null);
       return response.data;
     } catch (err) {
+      console.error('❌ AuthContext: Registration failed:', err.response?.data);
       setError(err.response?.data?.error || 'Registration failed');
       throw err;
     } finally {
@@ -49,14 +56,18 @@ export const AuthProvider = ({ children }) => {
 
   const login = async (email, password) => {
     setLoading(true);
+    console.log('🔐 AuthContext: Attempting login for', email);
     try {
       const response = await authAPI.login(email, password);
+      console.log('✅ AuthContext: Login successful');
       localStorage.setItem('token', response.data.token);
       setUser(response.data.user);
       setError(null);
       return response.data;
     } catch (err) {
-      setError(err.response?.data?.error || 'Login failed');
+      console.error('❌ AuthContext: Login failed:', err.response?.status, err.response?.data);
+      const errorMsg = err.response?.data?.error || 'Login failed';
+      setError(errorMsg);
       throw err;
     } finally {
       setLoading(false);
@@ -64,8 +75,10 @@ export const AuthProvider = ({ children }) => {
   };
 
   const logout = () => {
+    console.log('🚪 AuthContext: Logging out');
     localStorage.removeItem('token');
     setUser(null);
+    setError(null);
   };
 
   return (

@@ -7,6 +7,10 @@ import { PrivateRoute } from './components/PrivateRoute';
 import './assets/styles/globals.css';
 
 function App() {
+  React.useEffect(() => {
+    console.log('🚀 App: Mounted');
+  }, []);
+
   return (
     <BrowserRouter>
       <AuthProvider>
